@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Youssef Amir — AI Data Evaluation and Cybersecurity Engineering portfolio. AI model evaluation, RLHF, cybersecurity, and machine-learning security projects." />
+  <meta name="theme-color" content="#0a0d14" />
+  <title>Youssef Amir | AI & Cybersecurity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+
+    :root{
+  --bg:#0a0d14;
+  --panel:#101621;
+  --panel2:#131c29;
+  --text:#edf3fb;
+  --muted:#9aa9ba;
+  --line:#243143;
+  --cyan:#69e0d0;
+  --blue:#7da9ff;
+  --max:1120px
+}
+*{
+  box-sizing:border-box
+}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:86px
+}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 80% 0%,rgba(65,112,160,.16),transparent 34%),var(--bg);
+  color:var(--text);
+  font-family:Manrope,system-ui,sans-serif;
+  line-height:1.7
+}
+a{
+  color:inherit;
+  text-decoration:none
+}
+.wrap{
+  width:min(var(--max),calc(100% - 44px));
+  margin:auto
+}
+.mono,.eyebrow,.tag,.nav-label{
+  font-family:'DM Mono',monospace
+}
+.mono{
+  font-size:.82rem;
+  color:var(--cyan)
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(10,13,20,.86);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(125,169,255,.13)
+}
+.nav{
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between
+}
+.brand{
+  font-weight:800;
+  letter-spacing:-.04em;
+  font-size:1.08rem
+}
+.brand span{
+  color:var(--cyan)
+}
+.links{
+  display:flex;
+  gap:26px;
+  align-items:center
+}
+.links a{
+  font-size:.84rem;
+  color:var(--muted);
+  transition:.2s
+}
+.links a:hover{
+  color:var(--cyan)
+}
+.menu{
+  display:none;
+  background:none;
+  border:1px solid var(--line);
+  color:var(--text);
+  border-radius:9px;
+  padding:8px 11px;
+  font-size:1rem
+}
+.hero{
+  padding:104px 0 88px;
+  display:grid;
+  grid-template-columns:1.45fr .75fr;
+  gap:64px;
+  align-items:center;
+  min-height:590px
+}
+.kicker{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:22px
+}
+.dot{
+  width:8px;
+  height:8px;
+  background:var(--cyan);
+  border-radius:50%;
+  box-shadow:0 0 16px var(--cyan)
+}
+h1{
+  font-size:clamp(3.1rem,7vw,5.7rem);
+  letter-spacing:-.075em;
+  line-height:.99;
+  margin:0 0 22px;
+  font-weight:800
+}
+.gradient{
+  background:linear-gradient(100deg,var(--cyan),var(--blue));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent
+}
+.hero p{
+  font-size:1.08rem;
+  color:#b4c0ce;
+  max-width:650px;
+  margin:0 0 30px
+}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 18px;
+  border-radius:9px;
+  font-weight:700;
+  font-size:.88rem;
+  border:1px solid var(--line);
+  transition:transform .2s,border-color .2s
+}
+.btn:hover{
+  transform:translateY(-2px);
+  border-color:var(--cyan)
+}
+.btn.primary{
+  background:var(--cyan);
+  color:#071311;
+  border-color:var(--cyan)
+}
+.hero-card{
+  border:1px solid #2a3b50;
+  border-radius:18px;
+  padding:25px;
+  background:linear-gradient(145deg,rgba(24,38,55,.9),rgba(14,20,30,.94));
+  box-shadow:0 22px 70px rgba(0,0,0,.22);
+  position:relative;
+  overflow:hidden
+}
+.hero-card:before{
+  content:"";
+  position:absolute;
+  width:190px;
+  height:190px;
+  border:1px solid rgba(105,224,208,.2);
+  border-radius:50%;
+  right:-80px;
+  top:-80px;
+  box-shadow:0 0 0 22px rgba(105,224,208,.025),0 0 0 44px rgba(105,224,208,.02)
+}
+.profile-photo{
+  position:relative;
+  height:270px;
+  margin:0 0 22px;
+  border:1px solid rgba(105,224,208,.25);
+  border-radius:13px;
+  overflow:hidden;
+  background:#0b111a
+}
+.profile-photo img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center 28%;
+  filter:saturate(.88) contrast(1.03)
+}
+.profile-photo:after{
+  content:"";
+  position:absolute;
+  inset:45% 0 0;
+  background:linear-gradient(transparent,rgba(5,10,16,.78))
+}
+.photo-caption{
+  position:absolute;
+  z-index:1;
+  left:16px;
+  bottom:13px;
+  color:#f1f6fb;
+  font: .72rem 'DM Mono',monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase
+}
+.photo-caption span{
+  color:var(--cyan)
+}
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font: .75rem 'DM Mono',monospace;
+  margin-bottom:28px
+}
+.terminal-line{
+  font: .82rem 'DM Mono',monospace;
+  color:#a8b7c8;
+  margin:10px 0
+}
+.terminal-line b{
+  color:var(--cyan);
+  font-weight:400
+}
+.mini-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:24px
+}
+.mini{
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:rgba(8,13,21,.45)
+}
+.mini strong{
+  display:block;
+  font-size:.92rem
+}
+.mini span{
+  font-size:.72rem;
+  color:var(--muted)
+}
+section{
+  padding:78px 0;
+  border-top:1px solid rgba(125,169,255,.11)
+}
+.section-head{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:24px;
+  margin-bottom:34px
+}
+.section-head h2{
+  font-size:clamp(2rem,4vw,3rem);
+  letter-spacing:-.06em;
+  line-height:1.1;
+  margin:8px 0 0
+}
+.section-head p{
+  max-width:460px;
+  color:var(--muted);
+  margin:0;
+  font-size:.93rem
+}
+.eyebrow{
+  color:var(--cyan);
+  font-size:.74rem;
+  letter-spacing:.12em;
+  text-transform:uppercase
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:50px
+}
+.about-copy p{
+  color:#b4c0ce;
+  margin-top:0
+}
+.stat-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px
+}
+.stat{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:19px
+}
+.stat strong{
+  font-size:1.45rem;
+  display:block;
+  letter-spacing:-.05em
+}
+.stat span{
+  font-size:.77rem;
+  color:var(--muted)
+}
+.skill-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px
+}
+.skill-card,.project,.experience,.edu-card{
+  background:linear-gradient(145deg,var(--panel),#0e141e);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:23px
+}
+.skill-card h3,.project h3,.experience h3{
+  margin:0 0 8px;
+  font-size:1.08rem
+}
+.skill-card p,.project p,.experience p{
+  color:var(--muted);
+  font-size:.9rem;
+  margin:0
+}
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:17px
+}
+.tag{
+  font-size:.7rem;
+  color:#c2d0df;
+  border:1px solid #2b3b4d;
+  background:#111b28;
+  border-radius:6px;
+  padding:5px 8px
+}
+.projects{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px
+}
+.project.featured{
+  grid-column:1/-1;
+  padding:29px;
+  background:linear-gradient(120deg,rgba(22,42,55,.94),rgba(14,20,30,.96));
+  border-color:#355364
+}
+.project-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px
+}
+.project-index{
+  font: .75rem 'DM Mono',monospace;
+  color:var(--cyan)
+}
+.project h3{
+  font-size:1.35rem
+}
+.project ul{
+  padding-left:19px;
+  color:#b4c0ce;
+  font-size:.88rem;
+  margin:16px 0 0
+}
+.project li{
+  margin:6px 0
+}
+.metric{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid rgba(105,224,208,.28);
+  border-radius:8px;
+  padding:8px 11px;
+  color:var(--cyan);
+  font: .75rem 'DM Mono',monospace;
+  margin-top:18px
+}
+.timeline{
+  display:grid;
+  gap:14px
+}
+.experience{
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:28px
+}
+.experience .date{
+  font:.75rem 'DM Mono',monospace;
+  color:var(--cyan)
+}
+.experience h3{
+  margin:5px 0
+}
+.experience .org{
+  color:var(--muted);
+  font-size:.85rem
+}
+.experience ul{
+  margin:0;
+  padding-left:18px;
+  color:#b4c0ce;
+  font-size:.88rem
+}
+.experience li{
+  margin:5px 0
+}
+.edu-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px
+}
+.edu-card h3{
+  margin:7px 0;
+  font-size:1.03rem
+}
+.edu-card p{
+  margin:0;
+  color:var(--muted);
+  font-size:.88rem
+}
+.contact-box{
+  border:1px solid #31505b;
+  border-radius:18px;
+  padding:clamp(25px,5vw,48px);
+  background:radial-gradient(circle at 100% 0%,rgba(105,224,208,.1),transparent 38%),var(--panel)
+}
+.contact-box h2{
+  font-size:clamp(2rem,4vw,3.3rem);
+  letter-spacing:-.06em;
+  line-height:1.1;
+  margin:10px 0 14px
+}
+.contact-box p{
+  color:var(--muted);
+  max-width:620px
+}
+.contact-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:24px
+}
+.contact-links a{
+  font-size:.87rem;
+  color:var(--cyan);
+  border-bottom:1px solid rgba(105,224,208,.35);
+  padding-bottom:3px
+}
+.contact-links a:hover{
+  color:white
+}
+footer{
+  padding:27px 0;
+  color:#78899b;
+  font-size:.76rem;
+  border-top:1px solid var(--line)
+}
+footer .wrap{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap
+}
+@media(max-width:800px){
+  .hero{
+  grid-template-columns:1fr;
+  gap:35px;
+  padding:78px 0 65px;
+  min-height:auto
+}
+.hero-card{
+  max-width:520px
+}
+.about-grid{
+  grid-template-columns:1fr;
+  gap:25px
+}
+.experience{
+  grid-template-columns:1fr;
+  gap:12px
+}
+.section-head{
+  display:block
+}
+.section-head p{
+  margin-top:15px
+}
+.links{
+  display:none;
+  position:absolute;
+  top:71px;
+  left:0;
+  right:0;
+  background:#0d131d;
+  padding:18px 22px 22px;
+  border-bottom:1px solid var(--line);
+  flex-direction:column;
+  align-items:flex-start;
+  gap:15px
+}
+.links.open{
+  display:flex
+}
+.menu{
+  display:block
+}
+
+}
+@media(max-width:560px){
+  .wrap{
+  width:min(100% - 32px,var(--max))
+}
+.skill-grid,.projects,.edu-grid{
+  grid-template-columns:1fr
+}
+.project.featured{
+  grid-column:auto
+}
+.hero{
+  padding-top:65px
+}
+section{
+  padding:60px 0
+}
+.hero p{
+  font-size:1rem
+}
+.stat-grid{
+  gap:9px
+}
+.stat{
+  padding:15px
+}
+
+}
+@media(prefers-reduced-motion:reduce){
+  html{
+  scroll-behavior:auto
+}
+*,*:before,*:after{
+  transition:none!important
+}
+
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Youssef Amir home">YA<span>.</span></a>
+    <nav class="links" id="navLinks" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="menu" id="menuButton" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main id="home">
+  <div class="wrap hero">
+    <div>
+      <div class="kicker"><span class="dot"></span><span class="mono">AI EVALUATION · CYBERSECURITY · ENGINEERING</span></div>
+      <h1>Youssef<br><span class="gradient">Amir.</span></h1>
+      <p>Bridging Artificial Intelligence and Cybersecurity through hands-on model evaluation, data operations, and security-focused engineering projects.</p>
+      <div class="actions"><a class="btn primary" href="#projects">Explore my work&nbsp; ↘</a><a class="btn" href="mailto:youssefamirwork@gmail.com">Get in touch&nbsp; ↗</a></div>
+    </div>
+    <aside class="hero-card" aria-label="Professional focus summary">
+      <div class="card-top"><span>PROFILE / 001</span><span>EGYPT</span></div>
+      <figure class="profile-photo"><img src="photo.jpg" alt="Portrait of Youssef Amir" loading="eager"><figcaption class="photo-caption">Youssef Amir <span>· AI × Cybersecurity</span></figcaption></figure>
+      <div class="terminal-line"><b>const</b> focus = [</div>
+      <div class="terminal-line">&nbsp;&nbsp;"AI Model Evaluation",</div>
+      <div class="terminal-line">&nbsp;&nbsp;"RLHF & Data Operations",</div>
+      <div class="terminal-line">&nbsp;&nbsp;"Cybersecurity Engineering",</div>
+      <div class="terminal-line">&nbsp;&nbsp;"AI-powered Defense"</div>
+      <div class="terminal-line">];</div>
+      <div class="mini-grid"><div class="mini"><strong>AI</strong><span>Evaluation & annotation</span></div><div class="mini"><strong>SEC</strong><span>Security & threat detection</span></div><div class="mini"><strong>ML</strong><span>Applied machine learning</span></div><div class="mini"><strong>DEV</strong><span>Python & technical projects</span></div></div>
+    </aside>
+  </div>
+
+  <section id="about"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">01 / About</div><h2>Curious by nature.<br>Technical by practice.</h2></div><p>A multidisciplinary profile built around evaluating intelligent systems and understanding how to protect the systems and networks around them.</p></div>
+    <div class="about-grid"><div class="about-copy">
+      <p>I am a Cybersecurity Engineering student and technical specialist with experience in AI data evaluation and model-training workflows. Through remote project work, I have assessed AI-generated outputs, contributed to RLHF tasks, and worked across text and multimodal annotation workflows.</p>
+      <p>My cybersecurity interests include penetration testing, network traffic analysis, vulnerability detection, and machine-learning-based threat detection. I enjoy turning technical concepts into practical projects, from an AI-based intrusion prevention system to interactive cybersecurity analytics.</p>
+      <p>My long-term direction is at the intersection of AI and security: building, evaluating, and helping secure intelligent systems.</p>
+    </div><div class="stat-grid"><div class="stat"><strong>3.8</strong><span>GPA</span></div><div class="stat"><strong>2024–Present</strong><span>Outlier project experience</span></div><div class="stat"><strong>AI + Cyber</strong><span>Dual professional focus</span></div><div class="stat"><strong>80%</strong><span>DeepSec reported model accuracy</span></div></div></div>
+  </div></section>
+
+  <section id="skills"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">02 / Capabilities</div><h2>Skills & toolkit</h2></div><p>A practical toolkit spanning AI evaluation, security fundamentals, programming, and data analysis.</p></div>
+    <div class="skill-grid">
+      <article class="skill-card"><h3>AI Evaluation & Data Operations</h3><p>Assessing model outputs and supporting structured training and annotation workflows.</p><div class="tags"><span class="tag">LLM Evaluation</span><span class="tag">VLM Evaluation</span><span class="tag">RLHF</span><span class="tag">Data Annotation</span><span class="tag">Prompt Engineering</span><span class="tag">Model Robustness</span><span class="tag">Transcription</span><span class="tag">Multimodal Tasks</span></div></article>
+      <article class="skill-card"><h3>Cybersecurity & Networking</h3><p>Security testing concepts, network analysis, and intrusion detection and prevention.</p><div class="tags"><span class="tag">Penetration Testing</span><span class="tag">Vulnerability Detection</span><span class="tag">Kali Linux</span><span class="tag">Wireshark</span><span class="tag">SQL Injection</span><span class="tag">Suricata</span><span class="tag">Snort</span><span class="tag">Network Security</span></div></article>
+      <article class="skill-card"><h3>Programming & Data</h3><p>Languages and libraries used in coursework, analysis, and technical projects.</p><div class="tags"><span class="tag">Python</span><span class="tag">C++</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">SQL</span><span class="tag">Pandas</span><span class="tag">XGBoost</span><span class="tag">Power BI</span></div></article>
+      <article class="skill-card"><h3>Tools & Professional Skills</h3><p>Working independently, documenting work, collaborating, and communicating clearly.</p><div class="tags"><span class="tag">Git & GitHub</span><span class="tag">Linux</span><span class="tag">Figma</span><span class="tag">Power Query</span><span class="tag">Problem Solving</span><span class="tag">Critical Thinking</span><span class="tag">Teamwork</span><span class="tag">Adaptability</span></div></article>
+    </div>
+  </div></section>
+
+  <section id="projects"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">03 / Selected work</div><h2>Projects that put ideas to work.</h2></div><p>Academic and practical projects demonstrating applied machine learning, cybersecurity, and data analysis.</p></div>
+    <div class="projects">
+      <article class="project featured"><div class="project-top"><span class="project-index">FEATURED PROJECT / 01</span><span class="tag">AI · CYBERSECURITY</span></div><h3>DeepSec — AI-Based Intrusion Prevention System</h3><p>A machine-learning-based IPS concept that classifies network activity and supports defensive decisions through configurable security actions.</p><div class="tags"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">Pandas</span><span class="tag">Suricata</span><span class="tag">Snort</span><span class="tag">JSON / CSV</span></div><ul><li>Developed an XGBoost model using network-flow and packet-related features.</li><li>Worked with traffic attributes including IP addresses, ports, protocols, packet lengths, TTL, bytes, and flow duration.</li><li>Implemented decision categories: Drop, Block, and Alert, with event logging.</li><li>Integrated intrusion-detection concepts with firewall-oriented defensive actions.</li><li>Built a dashboard for monitoring and visualizing security events.</li></ul><div class="metric">Model accuracy: approximately 80%</div></article>
+      <article class="project"><div class="project-top"><span class="project-index">PROJECT / 02</span><span class="tag">DATA ANALYTICS</span></div><h3>Cybersecurity Threat Analytics</h3><p>An interactive Power BI report exploring threat events and supporting analysis across attack types, severity levels, and network protocols.</p><div class="tags"><span class="tag">Power BI</span><span class="tag">Power Query</span><span class="tag">Data Visualization</span></div><ul><li>Prepared and transformed the dataset in Power Query.</li><li>Created KPI cards and report visualizations.</li><li>Added slicers for attack type, severity, and protocol.</li><li>Synchronized slicers across two report pages.</li></ul></article>
+      <article class="project"><div class="project-top"><span class="project-index">PRACTICAL LEARNING / 03</span><span class="tag">SECURITY LABS</span></div><h3>Penetration Testing & Security Labs</h3><p>Hands-on learning focused on security fundamentals, testing methodology, and network investigation.</p><div class="tags"><span class="tag">Kali Linux</span><span class="tag">Wireshark</span><span class="tag">Python</span><span class="tag">C++</span></div><ul><li>Practiced network reconnaissance and traffic analysis.</li><li>Studied vulnerability identification and web application security fundamentals.</li><li>Explored SQL injection detection concepts and penetration-testing workflows.</li></ul></article>
+    </div>
+  </div></section>
+
+  <section id="experience"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">04 / Experience</div><h2>Professional experience</h2></div><p>Remote AI evaluation and annotation work across structured project environments.</p></div>
+    <div class="timeline">
+      <article class="experience"><div><div class="date">2026 — Present</div><h3>AI Evaluation & Annotation</h3><div class="org">Deccan AI · Remote</div></div><div><ul><li>Evaluate and rank LLM responses against rubrics and task guidelines.</li><li>Review the quality of AI outputs for accuracy, reasoning, and instruction-following.</li></ul></div></article>
+      <article class="experience"><div><div class="date">2024 — Present</div><h3>AI Annotation & Evaluation</h3><div class="org">Outlier · Remote</div></div><div><ul><li>Evaluated AI-generated responses for accuracy, relevance, reasoning, and instruction-following.</li><li>Contributed to RLHF workflows and structured comparisons of model outputs.</li><li>Worked with detailed task guidelines and quality standards across text and multimodal assignments.</li></ul></div></article>
+      <article class="experience"><div><div class="date">Freelance / Remote</div><h3>AI Data Annotation & Evaluation</h3><div class="org">DataAnnotation · Additional independent projects</div></div><div><p>Experience includes AI data annotation and evaluation workflows.</p></div></article>
+    </div>
+  </div></section>
+
+  <section id="education"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">05 / Education</div><h2>Education & development</h2></div><p>Building a strong foundation in cybersecurity while continuing to develop practical AI and technical skills.</p></div>
+    <div class="edu-grid">
+      <article class="edu-card"><div class="eyebrow">Academic</div><h3>B.Sc. Cybersecurity Engineering</h3><p>Helwan International Technology University — Cairo<br>GPA: 3.8</p></article>
+      <article class="edu-card"><div class="eyebrow">Professional training</div><h3>Penetration Testing Student — eJPTv2 Preparation</h3><p>Udemy · Instructor: Hossam Ayman Shady<br>50.5-hour course · Certificate issued June 14, 2026</p></article>
+      <article class="edu-card"><div class="eyebrow">Leadership & involvement</div><h3>HituEnactus — Volunteer</h3><p>Contributed to student activities and team initiatives, developing collaboration, communication, presentation, and organizational skills.</p></article>
+      <article class="edu-card"><div class="eyebrow">Ongoing interests</div><h3>AI Security & Applied Cybersecurity</h3><p>Continuing to explore machine learning for threat detection, AI security, ethical hacking, network defense, and adversarial machine learning.</p></article>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="wrap"><div class="contact-box"><div class="eyebrow">06 / Contact</div><h2>Let's build something<br><span class="gradient">that matters.</span></h2><p>Open to opportunities and collaborations across AI evaluation, data operations, cybersecurity, and AI-powered security solutions. Feel free to reach out.</p><div class="actions"><a class="btn primary" href="mailto:youssefamirwork@gmail.com">Email me&nbsp; ↗</a><a class="btn" href="https://www.linkedin.com/in/youssef-amir-a747a7235/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp; ↗</a><a class="btn" href="https://github.com/BPG31705" target="_blank" rel="noopener noreferrer">GitHub&nbsp; ↗</a></div><div class="contact-links"><a href="mailto:youssefamirwork@gmail.com">youssefamirwork@gmail.com</a><a href="https://www.linkedin.com/in/youssef-amir-a747a7235/" target="_blank" rel="noopener noreferrer">linkedin.com/in/youssef-amir-a747a7235</a><a href="https://github.com/BPG31705" target="_blank" rel="noopener noreferrer">github.com/BPG31705</a></div></div></div></section>
+</main>
+<footer><div class="wrap"><span>© <span id="year"></span> Youssef Amir. All rights reserved.</span><span class="mono">AI × CYBERSECURITY</span><a href="#home">Back to top ↑</a></div></footer>
+<script>
+  const menuButton=document.getElementById('menuButton');
+  const navLinks=document.getElementById('navLinks');
+  menuButton.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'✕':'☰';});
+  navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';}));
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
